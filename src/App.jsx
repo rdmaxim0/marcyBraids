@@ -11,10 +11,11 @@ import {
 } from '@phosphor-icons/react';
 import { BannerGrid } from './components/BannerGrid';
 import { CatalogModal } from './components/CatalogModal';
-import foto1 from './assets/B1.png';
-import foto2 from './assets/B2.png';
-import foto3 from './assets/B3.png';
-import foto4 from './assets/B4.png';
+import foto1 from './assets/nago.jpeg';
+import foto2 from './assets/barrel.jpeg';
+import foto3 from './assets/gypsy.jpeg';
+import foto4 from './assets/fulani.jpeg';
+import bannerFoto from './assets/fulani.jpeg';
 import './App.scss';
 
 const WHATSAPP_NUMBER = '5521983741833';
@@ -27,14 +28,14 @@ function buildWhatsAppUrl(message) {
 
 const BANNER_IMAGES = [
   { src: foto1, alt: 'Nagô Desenhada' },
-  { src: foto2, alt: 'Knotless Box Braids' },
+  { src: foto2, alt: 'Barrel Twist' },
   { src: foto3, alt: 'Gypsy Braids' },
   { src: foto4, alt: 'Fulani Braids' },
 ];
 
 const BRAID_CATALOG = [
   { id: 'nago', name: 'Nagô', image: foto1 },
-  { id: 'box-braids', name: 'Box Braids', image: foto2 },
+  { id: 'box-braids', name: 'Barrel Twist', image: foto2 },
   { id: 'gypsy', name: 'Gypsy Braids', image: foto3 },
   { id: 'fulani', name: 'Fulani Braids', image: foto4 },
 ];
@@ -67,7 +68,8 @@ export function App() {
     <div className="bio-page">
       <main className="bio-card-shell">
         <BannerGrid
-          images={BANNER_IMAGES}
+          image={bannerFoto}
+          alt="Marcy Braids - Rio de Janeiro"
           onShare={handleShare}
           copied={copied}
         />
@@ -84,7 +86,7 @@ export function App() {
             </h1>
 
             <p className="bio-profile__handle">@{INSTAGRAM_HANDLE}</p>
-            <p className="bio-profile__bio">A rua escuta e a preta fala.</p>
+            
 
             <span className="bio-profile__location">
               <MapPin size={13} />
@@ -139,21 +141,7 @@ export function App() {
               <ArrowUpRight size={17} className="link-btn__arrow" />
             </a>
 
-            {/* 2. Encontre sua próxima trança -> abre o modal */}
-            <button
-              type="button"
-              onClick={() => setCatalogOpen(true)}
-              className="link-btn"
-            >
-              <span className="link-btn__thumb link-btn__thumb--photo">
-                <img src={foto3} alt="Tranças Marcy Braids" />
-              </span>
-              <div className="link-btn__text">
-                <strong>Encontre sua próxima trança</strong>
-                <span>Conheça nosso trabalho</span>
-              </div>
-              <ArrowUpRight size={17} className="link-btn__arrow" />
-            </button>
+            
 
             {/* 3. Vamos conversar? */}
             <a
@@ -168,7 +156,7 @@ export function App() {
                 <WhatsappLogo size={20} />
               </span>
               <div className="link-btn__text">
-                <strong>Vamos conversar?</strong>
+                <strong>Horários Disponíveis</strong>
                 <span>Orçamentos pelo WhatsApp</span>
               </div>
               <ArrowUpRight size={17} className="link-btn__arrow" />
@@ -200,7 +188,7 @@ export function App() {
             </div>
 
             <div className="roots-grid">
-              {BRAID_CATALOG.slice(0, 3).map((item) => (
+              {BRAID_CATALOG.reverse().slice(0, 3).map((item) => (
                 <button
                   key={item.id}
                   type="button"

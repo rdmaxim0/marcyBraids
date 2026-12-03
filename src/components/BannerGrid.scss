@@ -4,15 +4,9 @@
   overflow: hidden;
   background-color: #182414;
 
-  &__photos {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  &__item {
+  &__photo {
     width: 100%;
-    aspect-ratio: 3 / 5.2;
+    height: 210px;
     overflow: hidden;
 
     img {

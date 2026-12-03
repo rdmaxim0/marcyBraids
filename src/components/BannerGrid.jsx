@@ -1,19 +1,11 @@
 import { ShareNetwork, Check } from '@phosphor-icons/react';
 import './BannerGrid.scss';
 
-export function BannerGrid({ images, onShare, copied }) {
+export function BannerGrid({ image, alt = 'Marcy Braids', onShare, copied }) {
   return (
-    <section className="banner-grid" aria-label="Galeria em destaque">
-      <div className="banner-grid__photos">
-        {images.map((image, index) => (
-          <div key={index} className="banner-grid__item">
-            <img
-              src={image.src}
-              alt={image.alt}
-              loading={index < 2 ? 'eager' : 'lazy'}
-            />
-          </div>
-        ))}
+    <section className="banner-grid" aria-label="Banner em destaque">
+      <div className="banner-grid__photo">
+        <img src={image} alt={alt} loading="eager" />
       </div>
 
       <div className="banner-grid__overlay">
