@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   SealCheck,
   MapPin,
@@ -8,14 +8,13 @@ import {
   ArrowUpRight,
   Asterisk,
   ArrowsOutSimple,
+  X,
 } from '@phosphor-icons/react';
 import { BannerGrid } from './components/BannerGrid';
-import { CatalogModal } from './components/CatalogModal';
-import foto1 from './assets/nago.jpeg';
-import foto2 from './assets/barrel.jpeg';
-import foto3 from './assets/gypsy.jpeg';
-import foto4 from './assets/fulani.jpeg';
 import bannerFoto from './assets/fulani.jpeg';
+import foto1 from './assets//nago.jpeg';
+import foto2 from './assets/barrel.jpeg';
+import foto4 from './assets/fulani.jpeg';
 import './App.scss';
 
 const WHATSAPP_NUMBER = '5521983741833';
@@ -26,23 +25,32 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-const BANNER_IMAGES = [
-  { src: foto1, alt: 'Nagô Desenhada' },
-  { src: foto2, alt: 'Barrel Twist' },
-  { src: foto3, alt: 'Gypsy Braids' },
-  { src: foto4, alt: 'Fulani Braids' },
-];
-
-const BRAID_CATALOG = [
-  { id: 'nago', name: 'Nagô', image: foto1 },
-  { id: 'box-braids', name: 'Barrel Twist', image: foto2 },
-  { id: 'gypsy', name: 'Gypsy Braids', image: foto3 },
+// 3 serviços da galeria (ajuste o nome/foto conforme os seus arquivos B1, B2, B4)
+const GALLERY_ITEMS = [
   { id: 'fulani', name: 'Fulani Braids', image: foto4 },
+  { id: 'nago', name: 'Nagô', image: foto1 },
+  { id: 'barrel-twist', name: 'Barrel Twist', image: foto2 },
 ];
 
 export function App() {
   const [copied, setCopied] = useState(false);
-  const [catalogOpen, setCatalogOpen] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+
+  // Fecha com ESC e trava o scroll do fundo quando a foto estiver aberta
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedPhoto]);
 
   async function handleShare() {
     const url = window.location.href;
@@ -86,7 +94,7 @@ export function App() {
             </h1>
 
             <p className="bio-profile__handle">@{INSTAGRAM_HANDLE}</p>
-            
+            <p className="bio-profile__bio">A rua escuta e a preta fala.</p>
 
             <span className="bio-profile__location">
               <MapPin size={13} />
@@ -122,7 +130,6 @@ export function App() {
           </header>
 
           <section className="bio-links" aria-label="Links principais">
-            {/* 1. Reservar meu horário */}
             <a
               href={buildWhatsAppUrl(
                 'Olá Marcy! Vim pelo link da bio e quero reservar meu horário.'
@@ -141,28 +148,6 @@ export function App() {
               <ArrowUpRight size={17} className="link-btn__arrow" />
             </a>
 
-            
-
-            {/* 3. Vamos conversar? */}
-            <a
-              href={buildWhatsAppUrl(
-                'Olá Marcy! Gostaria de fazer um orçamento pelo WhatsApp.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-btn"
-            >
-              <span className="link-btn__thumb link-btn__thumb--icon">
-                <WhatsappLogo size={20} />
-              </span>
-              <div className="link-btn__text">
-                <strong>Horários Disponíveis</strong>
-                <span>Orçamentos pelo WhatsApp</span>
-              </div>
-              <ArrowUpRight size={17} className="link-btn__arrow" />
-            </a>
-
-            {/* 4. Mais que tranças, identidade */}
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -180,7 +165,6 @@ export function App() {
             </a>
           </section>
 
-          {/* Seção FEITO COM RAIZ (Grid de 3 imagens clicáveis) */}
           <section className="roots-section" aria-label="Feito com raiz">
             <div className="roots-section__header">
               <span>FEITO COM RAIZ</span>
@@ -188,17 +172,16 @@ export function App() {
             </div>
 
             <div className="roots-grid">
-              {BRAID_CATALOG.reverse().slice(0, 3).map((item) => (
+              {GALLERY_ITEMS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   className="roots-card"
-                  onClick={() => setCatalogOpen(true)}
-                  aria-label={`Ver ${item.name} no catálogo`}
+                  onClick={() => setSelectedPhoto(item)}
+                  aria-label={`Ampliar foto de ${item.name}`}
                 >
                   <img src={item.image} alt={item.name} loading="lazy" />
 
-                  {/* Ícone indicador de clique/expansão para mobile */}
                   <span className="roots-card__hint" aria-hidden="true">
                     <ArrowsOutSimple size={13} weight="bold" />
                   </span>
@@ -224,12 +207,31 @@ export function App() {
         </div>
       </main>
 
-      <CatalogModal
-        isOpen={catalogOpen}
-        onClose={() => setCatalogOpen(false)}
-        braids={BRAID_CATALOG}
-        buildWhatsAppUrl={buildWhatsAppUrl}
-      />
+      {selectedPhoto && (
+        <div
+          className="photo-lightbox"
+          onClick={() => setSelectedPhoto(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPhoto.name}
+        >
+          <button
+            type="button"
+            className="photo-lightbox__close"
+            onClick={() => setSelectedPhoto(null)}
+            aria-label="Fechar foto"
+          >
+            <X size={24} weight="bold" />
+          </button>
+
+          <img
+            src={selectedPhoto.image}
+            alt={selectedPhoto.name}
+            className="photo-lightbox__img"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
