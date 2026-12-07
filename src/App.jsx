@@ -94,7 +94,7 @@ export function App() {
             </h1>
 
             <p className="bio-profile__handle">@{INSTAGRAM_HANDLE}</p>
-            <p className="bio-profile__bio">A rua escuta e a preta fala.</p>
+            
 
             <span className="bio-profile__location">
               <MapPin size={13} />
